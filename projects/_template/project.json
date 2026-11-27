@@ -1,0 +1,62 @@
+{
+  "_help": {
+    "name": "Уникальное имя каталога проекта в нижнем регистре.",
+    "display_name": "Название для подписей контактного листа.",
+    "layout": "Профиль отрисовки: oceanai, topress или bs.",
+    "output_dir": "Папка итоговой сборки относительно корня репозитория.",
+    "preview_dir": "Папка кропов для --preview относительно корня.",
+    "preview_prefix": "Префикс имён PNG кропов, например preview_ для BS.",
+    "copy": "Текст обложки; поля зависят от профиля. oceanai/topress: label, title, subtitle, bullets. bs: label, title, subtitle, features.",
+    "cover": "Источник cover из images и ограничения размера графика.",
+    "images": "Объекты исходников: file, crop [left, top, right, bottom], masks и clean_spellcheck.",
+    "masks": "Каждая маска: box, stage (source или crop), fill (цвет или neighbor).",
+    "slides": "Слайды в порядке сборки: role, source_role, caption, max_scale.",
+    "output filenames": "Шаблоны имён обложки, слайда и контактного листа."
+  },
+  "name": "myproject",
+  "display_name": "Мой проект",
+  "layout": "oceanai",
+  "output_dir": "output/myproject",
+  "preview_dir": "output/myproject/preview",
+  "preview_prefix": "",
+  "cover_filename": "cover_myproject_824x464.png",
+  "gallery_filename": "gallery_{role}_1600x900.png",
+  "contact_filename": "contact_mockups.png",
+  "copy": {
+    "label": "Метка проекта",
+    "title": "Название проекта",
+    "subtitle": "Краткое описание",
+    "bullets": [
+      "Описание 1",
+      "Описание 2"
+    ]
+  },
+  "cover": {
+    "source_role": "cover",
+    "frame_width": 332,
+    "frame_height": 384,
+    "position": "right_center"
+  },
+  "images": {
+    "cover": {
+      "file": "myproject/cover.png",
+      "crop": [0, 0, 1366, 768],
+      "masks": [],
+      "clean_spellcheck": false
+    },
+    "example": {
+      "file": "myproject/example.png",
+      "crop": [0, 0, 1366, 768],
+      "masks": [],
+      "clean_spellcheck": false
+    }
+  },
+  "slides": [
+    {
+      "role": "example",
+      "source_role": "example",
+      "caption": "Подпись слайда",
+      "max_scale": 1.5
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+*.log
+/temp/
+/tmp/
+**/temp/
+**/tmp/
+output/**/preview/
+output/**/contact_sheet.png
+# В экспортированных письмах и заказах Topress остались контактные данные.
+/output/topress/mockups/
+
+# Исходные скриншоты и обзорные листы с необработанными данными не публикуются.
+/*.png
+/*.pdf
+/AISo03*
+/Topress/
+/BS/

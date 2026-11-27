@@ -1,0 +1,171 @@
+{
+  "name": "oceanai",
+  "display_name": "OceanAI",
+  "layout": "oceanai",
+  "output_dir": "output/mockups",
+  "preview_dir": "output/preview",
+  "preview_prefix": "",
+  "cover_filename": "cover_oceanai_824x464.png",
+  "gallery_filename": "gallery_{role}_1600x900.png",
+  "contact_filename": "contact_mockups.png",
+  "copy": {
+    "label": "ИИ-помощник · VK-бот",
+    "title": "OceanAI",
+    "subtitle": "ИИ-помощник по экспедиционной деятельности",
+    "bullets": [
+      "Рейсы и статусы",
+      "База знаний",
+      "Местоположение и погода"
+    ]
+  },
+  "cover": {
+    "source_role": "menu_widget",
+    "frame_width": 332,
+    "frame_height": 384,
+    "position": "right_center"
+  },
+  "images": {
+    "schedule": {
+      "file": "AISo03.png",
+      "crop": [
+        243,
+        140,
+        1060,
+        435
+      ],
+      "masks": [
+        {
+          "box": [
+            672,
+            12,
+            817,
+            60
+          ],
+          "stage": "crop",
+          "fill": "neighbor"
+        },
+        {
+          "box": [
+            0,
+            277,
+            60,
+            295
+          ],
+          "stage": "crop",
+          "fill": "neighbor"
+        }
+      ],
+      "clean_spellcheck": false
+    },
+    "trip": {
+      "file": "AISo03 1.png",
+      "crop": [
+        405,
+        233,
+        840,
+        655
+      ],
+      "masks": [],
+      "clean_spellcheck": false
+    },
+    "ais": {
+      "file": "AISo03 2.png",
+      "crop": [
+        0,
+        136,
+        1366,
+        705
+      ],
+      "masks": [],
+      "clean_spellcheck": false
+    },
+    "windy": {
+      "file": "AISo03 3.png",
+      "crop": [
+        48,
+        80,
+        1366,
+        670
+      ],
+      "masks": [],
+      "clean_spellcheck": false
+    },
+    "quality": {
+      "file": "AISo03 4.png",
+      "crop": [
+        405,
+        297,
+        840,
+        541
+      ],
+      "masks": [],
+      "clean_spellcheck": false
+    },
+    "menu_widget": {
+      "file": "AISo03 6.png",
+      "crop": [
+        912,
+        268,
+        1265,
+        735
+      ],
+      "masks": [],
+      "clean_spellcheck": false
+    },
+    "workspace": {
+      "file": "AISo03 13.png",
+      "crop": [
+        0,
+        0,
+        1366,
+        727
+      ],
+      "masks": [],
+      "clean_spellcheck": false
+    }
+  },
+  "slides": [
+    {
+      "role": "schedule",
+      "source_role": "schedule",
+      "caption": "График загрузки судов",
+      "max_scale": null
+    },
+    {
+      "role": "trip",
+      "source_role": "trip",
+      "caption": "Карточка рейса",
+      "max_scale": 2.0
+    },
+    {
+      "role": "ais",
+      "source_role": "ais",
+      "caption": "Положение судна · внешний источник AIS",
+      "max_scale": null
+    },
+    {
+      "role": "windy",
+      "source_role": "windy",
+      "caption": "Погодные условия · внешний источник Windy",
+      "max_scale": null
+    },
+    {
+      "role": "quality",
+      "source_role": "quality",
+      "caption": "Регистрация обращений",
+      "max_scale": 2.0
+    },
+    {
+      "role": "menu_widget",
+      "source_role": "menu_widget",
+      "caption": "Меню помощника во VK",
+      "max_scale": 2.0
+    },
+    {
+      "role": "workspace",
+      "source_role": "workspace",
+      "caption": "Рабочая область проекта в VS Code",
+      "max_scale": 2.0
+    }
+  ]
+}

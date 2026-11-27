@@ -1,0 +1,186 @@
+{
+  "name": "topress",
+  "display_name": "Topress",
+  "layout": "topress",
+  "output_dir": "output/topress/mockups",
+  "preview_dir": "output/topress/preview",
+  "preview_prefix": "",
+  "cover_filename": "cover_topress_824x464.png",
+  "gallery_filename": "gallery_{role}_1600x900.png",
+  "contact_filename": "contact_mockups.png",
+  "copy": {
+    "label": "Автоматизация заказов · n8n",
+    "title": "Топресс",
+    "subtitle": "Приём заказов, оплата и уведомления",
+    "bullets": [
+      "Форма заказа на сайте",
+      "Сценарий n8n",
+      "Учёт заказов в таблице"
+    ]
+  },
+  "cover": {
+    "source_role": "form_order",
+    "frame_width": 332,
+    "frame_height": 384,
+    "position": "right_center"
+  },
+  "images": {
+    "form_top": {
+      "file": "Topress/AISo03 7.png",
+      "crop": [
+        420,
+        145,
+        980,
+        727
+      ],
+      "masks": [
+        {
+          "box": [
+            480,
+            650,
+            725,
+            682
+          ],
+          "stage": "source",
+          "fill": "#CBD3C7"
+        }
+      ],
+      "clean_spellcheck": false
+    },
+    "n8n": {
+      "file": "Topress/AISo03 8.png",
+      "crop": [
+        90,
+        85,
+        1350,
+        695
+      ],
+      "masks": [],
+      "clean_spellcheck": false
+    },
+    "form_order": {
+      "file": "Topress/AISo03 9.png",
+      "crop": [
+        420,
+        95,
+        980,
+        727
+      ],
+      "masks": [],
+      "clean_spellcheck": false
+    },
+    "email_manager": {
+      "file": "Topress/AISo03 10.png",
+      "crop": [
+        537,
+        150,
+        1268,
+        650
+      ],
+      "masks": [
+        {
+          "box": [
+            620,
+            242,
+            716,
+            257
+          ],
+          "stage": "source",
+          "fill": "#CBD3C7"
+        },
+        {
+          "box": [
+            962,
+            348,
+            1084,
+            364
+          ],
+          "stage": "source",
+          "fill": "#CBD3C7"
+        }
+      ],
+      "clean_spellcheck": false
+    },
+    "sheet": {
+      "file": "Topress/AISo03 11.png",
+      "crop": [
+        48,
+        85,
+        1000,
+        360
+      ],
+      "masks": [],
+      "clean_spellcheck": false
+    },
+    "email_client": {
+      "file": "Topress/AISo03 12.png",
+      "crop": [
+        537,
+        150,
+        1268,
+        650
+      ],
+      "masks": [
+        {
+          "box": [
+            620,
+            242,
+            716,
+            257
+          ],
+          "stage": "source",
+          "fill": "#CBD3C7"
+        },
+        {
+          "box": [
+            900,
+            370,
+            1196,
+            389
+          ],
+          "stage": "source",
+          "fill": "#CBD3C7"
+        }
+      ],
+      "clean_spellcheck": false
+    }
+  },
+  "slides": [
+    {
+      "role": "form_top",
+      "source_role": "form_top",
+      "caption": "Форма заказа на сайте",
+      "max_scale": 2.0
+    },
+    {
+      "role": "n8n",
+      "source_role": "n8n",
+      "caption": "Сценарий автоматизации в n8n",
+      "max_scale": 2.0
+    },
+    {
+      "role": "form_order",
+      "source_role": "form_order",
+      "caption": "Выбор товара и количества",
+      "max_scale": 2.0
+    },
+    {
+      "role": "email_manager",
+      "source_role": "email_manager",
+      "caption": "Уведомление менеджеру о новом заказе",
+      "max_scale": 2.0
+    },
+    {
+      "role": "sheet",
+      "source_role": "sheet",
+      "caption": "Учёт заказов в Google Таблице",
+      "max_scale": 2.0
+    },
+    {
+      "role": "email_client",
+      "source_role": "email_client",
+      "caption": "Письмо клиенту со ссылкой на оплату",
+      "max_scale": 2.0
+    }
+  ]
+}

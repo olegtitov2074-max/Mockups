@@ -1,0 +1,154 @@
+{
+  "name": "bs",
+  "display_name": "BS",
+  "layout": "bs",
+  "output_dir": "output/bs/mockups",
+  "preview_dir": "output/bs/preview",
+  "preview_prefix": "preview_",
+  "cover_filename": "cover_bs_824x464.png",
+  "gallery_filename": "gallery_{role}_1600x900.png",
+  "contact_filename": "contact_mockups.png",
+  "copy": {
+    "label": "Исследовательский проект · Python",
+    "title": "BS capelin",
+    "subtitle": "Статистический анализ и прогноз временных рядов",
+    "features": [
+      "Сравнение классических и ML-моделей",
+      "«Честная» проверка прогнозов",
+      "Увеличение заблаговременности\nпрогноза"
+    ]
+  },
+  "cover": {
+    "source_role": "cover",
+    "frame_width": 380,
+    "frame_height": 384,
+    "position": "right_bottom"
+  },
+  "images": {
+    "cover": {
+      "file": "BS/Обложка (график прогнозов).png",
+      "crop": [
+        290,
+        148,
+        1135,
+        505
+      ],
+      "masks": [],
+      "clean_spellcheck": false,
+      "convert_rgb": true
+    },
+    "workspace": {
+      "file": "BS/Рабочая область (под капотом).png",
+      "crop": [
+        0,
+        0,
+        1366,
+        727
+      ],
+      "masks": [],
+      "clean_spellcheck": false,
+      "convert_rgb": true
+    },
+    "corr": {
+      "file": "BS/1 корреляционная связь.png",
+      "crop": [
+        300,
+        185,
+        1008,
+        680
+      ],
+      "masks": [],
+      "clean_spellcheck": false,
+      "convert_rgb": true
+    },
+    "series": {
+      "file": "BS/2 временные ряды.png",
+      "crop": [
+        159,
+        143,
+        1193,
+        700
+      ],
+      "masks": [],
+      "clean_spellcheck": false,
+      "convert_rgb": true
+    },
+    "forecast_table": {
+      "file": "BS/3 пример таблицы прогнозов.png",
+      "crop": [
+        122,
+        143,
+        1232,
+        700
+      ],
+      "masks": [],
+      "clean_spellcheck": true,
+      "convert_rgb": true
+    },
+    "preprint": {
+      "file": "BS/4 препринт статьи.png",
+      "crop": [
+        122,
+        205,
+        1232,
+        568
+      ],
+      "masks": [
+        {
+          "box": [
+            360,
+            585,
+            1050,
+            620
+          ],
+          "stage": "source",
+          "fill": "#FFFFFF"
+        },
+        {
+          "box": [
+            1105,
+            550,
+            1232,
+            578
+          ],
+          "stage": "source",
+          "fill": "#FFFFFF"
+        }
+      ],
+      "clean_spellcheck": true,
+      "convert_rgb": true
+    }
+  },
+  "slides": [
+    {
+      "role": "workspace",
+      "source_role": "workspace",
+      "caption": "Рабочая область проекта в VS Code",
+      "max_scale": 2.0
+    },
+    {
+      "role": "corr",
+      "source_role": "corr",
+      "caption": "Корреляционная связь показателей, лаг в месяцах",
+      "max_scale": 1.5
+    },
+    {
+      "role": "series",
+      "source_role": "series",
+      "caption": "Временные ряды показателей",
+      "max_scale": 2.0
+    },
+    {
+      "role": "forecast_table",
+      "source_role": "forecast_table",
+      "caption": "Пример таблицы прогнозов",
+      "max_scale": 2.0
+    },
+    {
+      "role": "preprint",
+      "source_role": "preprint",
+      "caption": "Препринт статьи",
+      "max_scale": 2.0
+    }
+  ]
+}
