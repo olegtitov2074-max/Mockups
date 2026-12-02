@@ -1018,6 +1018,96 @@ def draw_marketplace_cover(
     }
 
 
+def draw_safe_widescreen_cover(
+    source_image: Image.Image,
+    config: dict[str, object],
+) -> tuple[Image.Image, dict[str, object]]:
+    width = int(config["canvas_width"])
+    height = int(config["canvas_height"])
+    scale = float(config["scale"])
+    if (width, height) != GALLERY:
+        raise ValueError(f"Обложка cover_16x9_safe должна быть {GALLERY}, получено {(width, height)}.")
+    if config.get("background") != "sample_edges":
+        raise ValueError("Для cover_16x9_safe background должен быть 'sample_edges'.")
+    if abs(scale - height / source_image.height) > 1e-9:
+        raise ValueError("Масштаб cover_16x9_safe должен подгонять 5:4 обложку по высоте.")
+
+    source = source_image.convert("RGB")
+    source_pixels = source.load()
+    edge_pixels = [
+        *(source_pixels[x, 0] for x in range(source.width)),
+        *(source_pixels[x, source.height - 1] for x in range(source.width)),
+        *(source_pixels[0, y] for y in range(1, source.height - 1)),
+        *(source_pixels[source.width - 1, y] for y in range(1, source.height - 1)),
+    ]
+    background = Counter(edge_pixels).most_common(1)[0][0]
+    central_size = (round(source.width * scale), round(source.height * scale))
+    expected_central_width = round(COVER_5X4[0] * height / COVER_5X4[1])
+    if source.size != COVER_5X4 or central_size != (expected_central_width, height):
+        raise ValueError(
+            f"Ожидалась cover_5x4 {COVER_5X4} с центральной зоной "
+            f"{(expected_central_width, height)}, получено {source.size} -> {central_size}."
+        )
+
+    central = source.resize(central_size, Image.Resampling.LANCZOS)
+    if any(
+        max(abs(channel - background[index]) for index, channel in enumerate(pixel)) > 1
+        for pixel in (
+            *(central.getpixel((x, 0)) for x in range(central.width)),
+            *(central.getpixel((x, central.height - 1)) for x in range(central.width)),
+            *(central.getpixel((0, y)) for y in range(1, central.height - 1)),
+            *(central.getpixel((central.width - 1, y)) for y in range(1, central.height - 1)),
+        )
+    ):
+        raise ValueError("Края cover_5x4 отличаются от цвета фона больше чем на 1 канал.")
+
+    supersampled = Image.new("RGB", (width * 2, height * 2), background)
+    central_2x = central.resize(
+        (central.width * 2, central.height * 2),
+        Image.Resampling.NEAREST,
+    )
+    central_x = (supersampled.width - central_2x.width) // 2
+    supersampled.paste(central_2x, (central_x, 0))
+    result = supersampled.resize((width, height), Image.Resampling.BOX)
+
+    left_seam = (width - central.width) // 2
+    right_seam = left_seam + central.width
+    seam_max_delta = 0
+    for y in range(height):
+        for first_x, second_x in (
+            (left_seam, left_seam + 1),
+            (right_seam, right_seam + 1),
+        ):
+            first = result.getpixel((first_x, y))
+            second = result.getpixel((second_x, y))
+            delta = max(abs(first[channel] - second[channel]) for channel in range(3))
+            seam_max_delta = max(seam_max_delta, delta)
+            if delta > 1 or max(
+                abs(channel - background[index])
+                for index, channel in enumerate(first)
+            ) > 1 or max(
+                abs(channel - background[index])
+                for index, channel in enumerate(second)
+            ) > 1:
+                raise ValueError(
+                    f"Стык центральной зоны с фоном заметен: x={first_x}/{second_x}, "
+                    f"y={y}, delta={delta}."
+                )
+
+    return result, {
+        "central_bounds": (
+            (width - central.width) / 2,
+            0,
+            (width + central.width) / 2,
+            height,
+        ),
+        "central_size": central.size,
+        "background": background,
+        "scale": scale,
+        "seam_max_delta": seam_max_delta,
+    }
+
+
 def draw_topress_gallery(
     role: str,
     caption: str,

@@ -16,7 +16,7 @@ def main() -> None:
     parser.add_argument(
         "--only",
         metavar="ROLE",
-        help="собрать только cover, cover_5x4 или одну роль слайда",
+        help="собрать только обложку cover, cover_5x4, cover_16x9_safe или слайд",
     )
     parser.add_argument("--out", metavar="DIR", help="каталог результата")
     args = parser.parse_args()

@@ -41,6 +41,16 @@
     "frame_height": 380,
     "max_scale": 1.05
   },
+  "cover_16x9_safe": {
+    "source_role": "cover",
+    "output_dir": "output/bs/mockups",
+    "filename_png": "cover_bs_1600x900.png",
+    "filename_jpg": "cover_bs_1600x900.jpg",
+    "canvas_width": 1600,
+    "canvas_height": 900,
+    "scale": 1.125,
+    "background": "sample_edges"
+  },
   "images": {
     "cover": {
       "file": "BS/Обложка (график прогнозов).png",

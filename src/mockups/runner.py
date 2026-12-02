@@ -84,6 +84,48 @@ def _render_marketplace_cover(
     return result, metadata
 
 
+def _render_safe_marketplace_cover(
+    project: dict[str, Any],
+    image: Image.Image,
+    manrope: Any,
+    inter: Any,
+) -> tuple[Image.Image, dict[str, Any]]:
+    cover_5x4, content = _render_marketplace_cover(
+        project,
+        image,
+        manrope,
+        inter,
+    )
+    config = project["cover_16x9_safe"]
+    result, metadata = renderers.draw_safe_widescreen_cover(cover_5x4, config)
+    central_left, central_top, central_right, central_bottom = metadata[
+        "central_bounds"
+    ]
+    safe_margin = (
+        project["cover_5x4"]["safe_margin"] * config["scale"]
+    )
+    for x, y, text_width, text_height in content["text_bounds"]:
+        if (
+            central_left + x * config["scale"] < central_left + safe_margin
+            or central_top + y * config["scale"] < central_top + safe_margin
+            or central_left + (x + text_width) * config["scale"]
+            > central_right - safe_margin
+            or central_top + (y + text_height) * config["scale"]
+            > central_bottom - safe_margin
+        ):
+            raise ValueError("Текст cover_16x9_safe вышел за безопасную зону 5:4.")
+    frame_x, frame_y, frame_right, frame_bottom = content["frame_bounds"]
+    if (
+        central_left + frame_x * config["scale"] < central_left + safe_margin
+        or central_top + frame_y * config["scale"] < central_top + safe_margin
+        or central_left + frame_right * config["scale"] > central_right - safe_margin
+        or central_top + frame_bottom * config["scale"] > central_bottom - safe_margin
+    ):
+        raise ValueError("Ключевой визуальный элемент вышел за безопасную зону 5:4.")
+    metadata["content"] = content
+    return result, metadata
+
+
 def _render_slide(
     project: dict[str, Any],
     slide: dict[str, Any],
@@ -137,6 +179,8 @@ def run_project(
             requested = {project["cover"]["source_role"]}
         elif only == "cover_5x4":
             requested = {project["cover_5x4"]["source_role"]}
+        elif only == "cover_16x9_safe":
+            requested = {project["cover_16x9_safe"]["source_role"]}
         else:
             known_roles = {slide["role"] for slide in project["slides"]}
             if only not in known_roles:
@@ -149,6 +193,8 @@ def run_project(
         requested = {project["cover"]["source_role"]}
     elif only == "cover_5x4":
         requested = {project["cover_5x4"]["source_role"]}
+    elif only == "cover_16x9_safe":
+        requested = {project["cover_16x9_safe"]["source_role"]}
     elif only:
         slide = next(
             (item for item in project["slides"] if item["role"] == only),
@@ -190,6 +236,21 @@ def run_project(
                 f"{preview_path}: {cover_image.width}x{cover_image.height} px; "
                 f"frame={metadata['frame_bounds']}, title={metadata['title_bounds']}"
             )
+        elif only == "cover_16x9_safe":
+            manrope, inter = renderers.load_fonts()
+            cover_image, metadata = _render_safe_marketplace_cover(
+                project,
+                images[project["cover_16x9_safe"]["source_role"]],
+                manrope,
+                inter,
+            )
+            preview_path = preview_dir / "cover_16x9_safe_preview.png"
+            cover_image.save(preview_path)
+            print(
+                f"{preview_path}: {cover_image.width}x{cover_image.height} px; "
+                f"central={metadata['central_bounds']}, "
+                f"seam delta={metadata['seam_max_delta']}"
+            )
         return
 
     manrope, inter = renderers.load_fonts()
@@ -222,6 +283,38 @@ def run_project(
         print(
             f"cover_5x4 scale: {metadata['scale']:.4f}; "
             f"frame={metadata['frame_bounds']}; title={metadata['title_bounds']}"
+        )
+        return
+    if only == "cover_16x9_safe":
+        cover_config = project["cover_16x9_safe"]
+        cover_image, metadata = _render_safe_marketplace_cover(
+            project,
+            images[cover_config["source_role"]],
+            manrope,
+            inter,
+        )
+        cover_output_dir = (
+            Path(out).resolve() if out else ROOT / cover_config["output_dir"]
+        )
+        cover_paths = [
+            cover_output_dir / cover_config["filename_png"],
+            cover_output_dir / cover_config["filename_jpg"],
+        ]
+        existing_paths = [path for path in cover_paths if path.exists()]
+        if existing_paths:
+            raise FileExistsError(
+                "Отказ от перезаписи существующих файлов: "
+                + ", ".join(str(path) for path in existing_paths)
+            )
+        cover_output_dir.mkdir(parents=True, exist_ok=True)
+        cover_image.save(cover_paths[0], format="PNG")
+        cover_image.save(cover_paths[1], format="JPEG", quality=95, subsampling=0)
+        for path in cover_paths:
+            print(f"{path}: {cover_image.width}x{cover_image.height} px")
+        print(
+            f"cover_16x9_safe scale: {metadata['scale']:.4f}; "
+            f"central={metadata['central_bounds']}; "
+            f"seam delta={metadata['seam_max_delta']}"
         )
         return
 

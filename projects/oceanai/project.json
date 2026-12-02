@@ -41,6 +41,16 @@
     "frame_height": 620,
     "max_scale": 1.2
   },
+  "cover_16x9_safe": {
+    "source_role": "menu_widget",
+    "output_dir": "output/mockups",
+    "filename_png": "cover_oceanai_1600x900.png",
+    "filename_jpg": "cover_oceanai_1600x900.jpg",
+    "canvas_width": 1600,
+    "canvas_height": 900,
+    "scale": 1.125,
+    "background": "sample_edges"
+  },
   "images": {
     "schedule": {
       "file": "AISo03.png",

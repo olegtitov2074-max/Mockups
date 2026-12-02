@@ -9,6 +9,7 @@
     "copy": "Текст обложки; поля зависят от профиля. oceanai/topress: label, title, subtitle, bullets. bs: label, title, subtitle, features.",
     "cover": "Источник cover из images и ограничения размера графика.",
     "cover_5x4": "Роль обложки 1000x800: source_role, пути PNG/JPG, безопасное поле, геометрия текста и рамки, max_scale.",
+    "cover_16x9_safe": "Роль обложки 1600x900: масштаб cover_5x4 по высоте и фон боковых полос, взятый с краёв.",
     "images": "Объекты исходников: file, crop [left, top, right, bottom], masks и clean_spellcheck.",
     "masks": "Каждая маска: box, stage (source или crop), fill (цвет или neighbor).",
     "slides": "Слайды в порядке сборки: role, source_role, caption, max_scale.",
@@ -54,6 +55,16 @@
     "frame_width": 460,
     "frame_height": 620,
     "max_scale": 1.2
+  },
+  "cover_16x9_safe": {
+    "source_role": "cover",
+    "output_dir": "output/myproject",
+    "filename_png": "cover_myproject_1600x900.png",
+    "filename_jpg": "cover_myproject_1600x900.jpg",
+    "canvas_width": 1600,
+    "canvas_height": 900,
+    "scale": 1.125,
+    "background": "sample_edges"
   },
   "images": {
     "cover": {

@@ -41,6 +41,16 @@
     "frame_height": 620,
     "max_scale": 1.2
   },
+  "cover_16x9_safe": {
+    "source_role": "form_order",
+    "output_dir": "output/topress",
+    "filename_png": "cover_topress_1600x900.png",
+    "filename_jpg": "cover_topress_1600x900.jpg",
+    "canvas_width": 1600,
+    "canvas_height": 900,
+    "scale": 1.125,
+    "background": "sample_edges"
+  },
   "images": {
     "form_top": {
       "file": "Topress/AISo03 7.png",
