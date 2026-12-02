@@ -67,6 +67,23 @@ def _render_cover(
     }
 
 
+def _render_marketplace_cover(
+    project: dict[str, Any],
+    image: Image.Image,
+    manrope: Any,
+    inter: Any,
+) -> tuple[Image.Image, dict[str, Any]]:
+    config = project["cover_5x4"]
+    result, metadata = renderers.draw_marketplace_cover(
+        project["copy"],
+        manrope,
+        inter,
+        image,
+        config,
+    )
+    return result, metadata
+
+
 def _render_slide(
     project: dict[str, Any],
     slide: dict[str, Any],
@@ -118,6 +135,8 @@ def run_project(
         requested = {only}
         if only == "cover":
             requested = {project["cover"]["source_role"]}
+        elif only == "cover_5x4":
+            requested = {project["cover_5x4"]["source_role"]}
         else:
             known_roles = {slide["role"] for slide in project["slides"]}
             if only not in known_roles:
@@ -128,6 +147,8 @@ def run_project(
             }
     elif only == "cover":
         requested = {project["cover"]["source_role"]}
+    elif only == "cover_5x4":
+        requested = {project["cover_5x4"]["source_role"]}
     elif only:
         slide = next(
             (item for item in project["slides"] if item["role"] == only),
@@ -155,9 +176,55 @@ def run_project(
             print(f"{role}: spellcheck pixels cleaned {removed}")
 
     if mode == "preview":
+        if only == "cover_5x4":
+            manrope, inter = renderers.load_fonts()
+            cover_image, metadata = _render_marketplace_cover(
+                project,
+                images[project["cover_5x4"]["source_role"]],
+                manrope,
+                inter,
+            )
+            preview_path = preview_dir / "cover_5x4_preview.png"
+            cover_image.save(preview_path)
+            print(
+                f"{preview_path}: {cover_image.width}x{cover_image.height} px; "
+                f"frame={metadata['frame_bounds']}, title={metadata['title_bounds']}"
+            )
         return
 
     manrope, inter = renderers.load_fonts()
+    if only == "cover_5x4":
+        cover_config = project["cover_5x4"]
+        cover_image, metadata = _render_marketplace_cover(
+            project,
+            images[cover_config["source_role"]],
+            manrope,
+            inter,
+        )
+        cover_output_dir = (
+            Path(out).resolve() if out else ROOT / cover_config["output_dir"]
+        )
+        cover_paths = [
+            cover_output_dir / cover_config["filename_png"],
+            cover_output_dir / cover_config["filename_jpg"],
+        ]
+        existing_paths = [path for path in cover_paths if path.exists()]
+        if existing_paths:
+            raise FileExistsError(
+                "Отказ от перезаписи существующих файлов: "
+                + ", ".join(str(path) for path in existing_paths)
+            )
+        cover_output_dir.mkdir(parents=True, exist_ok=True)
+        cover_image.save(cover_paths[0], format="PNG")
+        cover_image.save(cover_paths[1], format="JPEG", quality=95, subsampling=0)
+        for path in cover_paths:
+            print(f"{path}: {cover_image.width}x{cover_image.height} px")
+        print(
+            f"cover_5x4 scale: {metadata['scale']:.4f}; "
+            f"frame={metadata['frame_bounds']}; title={metadata['title_bounds']}"
+        )
+        return
+
     output_dir.mkdir(parents=True, exist_ok=True)
     build_cover = only is None or only == "cover"
     selected_slides = [

@@ -24,6 +24,23 @@
     "frame_height": 384,
     "position": "right_center"
   },
+  "cover_5x4": {
+    "source_role": "menu_widget",
+    "output_dir": "output/mockups",
+    "filename_png": "cover_oceanai_1000x800.png",
+    "filename_jpg": "cover_oceanai_1000x800.jpg",
+    "canvas_width": 1000,
+    "canvas_height": 800,
+    "safe_margin": 60,
+    "text_x": 60,
+    "text_y": 80,
+    "text_width": 360,
+    "frame_x": 480,
+    "frame_y": 90,
+    "frame_width": 460,
+    "frame_height": 620,
+    "max_scale": 1.2
+  },
   "images": {
     "schedule": {
       "file": "AISo03.png",

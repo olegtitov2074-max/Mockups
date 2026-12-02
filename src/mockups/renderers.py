@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 BRAND_DIR = ROOT / "src" / "brand"
 COVER = (824, 464)
+COVER_5X4 = (1000, 800)
 GALLERY = (1600, 900)
 BACKGROUND = "#F5F5EF"
 TEXT_COLOR = "#242C28"
@@ -878,6 +879,143 @@ def draw_topress_cover(
         raise ValueError("Экран обложки Topress пересекается с текстовой колонкой.")
     canvas.paste(frame, (frame_x, frame_y), frame)
     return canvas, title_size, subtitle_size, scale
+
+
+def draw_marketplace_cover(
+    copy: dict[str, object],
+    manrope: ImageFont.FreeTypeFont,
+    inter: ImageFont.FreeTypeFont,
+    source_image: Image.Image,
+    config: dict[str, object],
+) -> tuple[Image.Image, dict[str, object]]:
+    width = int(config["canvas_width"])
+    height = int(config["canvas_height"])
+    safe_margin = int(config["safe_margin"])
+    text_x = int(config["text_x"])
+    text_y = int(config["text_y"])
+    text_width = int(config["text_width"])
+    frame_x = int(config["frame_x"])
+    frame_y = int(config["frame_y"])
+    frame_width = int(config["frame_width"])
+    frame_height = int(config["frame_height"])
+    if (width, height) != COVER_5X4:
+        raise ValueError(f"Обложка cover_5x4 должна быть {COVER_5X4}, получено {(width, height)}.")
+    if safe_margin < round(width * 0.06):
+        raise ValueError("Безопасное поле cover_5x4 должно быть не менее 6% ширины.")
+
+    canvas = Image.new("RGB", (width, height), BACKGROUND)
+    draw = ImageDraw.Draw(canvas)
+    bounds: list[tuple[int, int, float, int]] = []
+    label = str(copy["label"])
+    title = str(copy["title"])
+    subtitle = str(copy["subtitle"])
+    label_font, _ = fit_single_line(inter, label, text_width, 16, 12, weight=500)
+    title_font, title_size = fit_single_line(
+        manrope, title, text_width, 64, 40, weight=700
+    )
+    subtitle_font, subtitle_size, subtitle_lines = fit_wrapped_text(
+        manrope, subtitle, text_width, 28, 20, weight=700
+    )
+
+    cursor_y = text_y
+    label_height = draw_text_top(
+        draw, text_x, cursor_y, label, label_font, ACCENT, text_width
+    )
+    bounds.append((text_x, cursor_y, label_font.getlength(label), label_height))
+    cursor_y += label_height + 8
+    title_height = draw_text_top(
+        draw, text_x, cursor_y, title, title_font, TEXT_COLOR, text_width
+    )
+    title_bounds = (text_x, cursor_y, title_font.getlength(title), title_height)
+    bounds.append(title_bounds)
+    cursor_y += title_height + 14
+
+    for line in subtitle_lines:
+        line_height = draw_text_top(
+            draw, text_x, cursor_y, line, subtitle_font, TEXT_COLOR, text_width
+        )
+        bounds.append((text_x, cursor_y, subtitle_font.getlength(line), line_height))
+        cursor_y += line_height + 8
+    cursor_y += 4
+
+    bullets = copy.get("bullets", copy.get("features"))
+    if not isinstance(bullets, list) or not all(isinstance(item, str) for item in bullets):
+        raise ValueError("Для cover_5x4 требуется список строк bullets или features.")
+    bullet_font = font_at_size(inter, 16)
+    bullet_text_width = text_width - 20
+    for bullet in bullets:
+        lines: list[str] = []
+        for paragraph in bullet.splitlines() or [bullet]:
+            wrapped = wrap_words(paragraph, bullet_font, bullet_text_width)
+            if wrapped is None:
+                raise ValueError(f"Пункт обложки {bullet!r} не помещается в текстовую колонку.")
+            lines.extend(wrapped)
+        for line_index, line in enumerate(lines):
+            line_height = draw_text_top(
+                draw,
+                text_x + 20,
+                cursor_y,
+                line,
+                bullet_font,
+                TEXT_COLOR,
+                bullet_text_width,
+            )
+            bounds.append(
+                (text_x + 20, cursor_y, bullet_font.getlength(line), line_height)
+            )
+            if line_index == 0:
+                marker_y = cursor_y + line_height // 2
+                draw.ellipse(
+                    (text_x, marker_y - 3, text_x + 5, marker_y + 2),
+                    fill=ACCENT,
+                )
+            cursor_y += 24
+        cursor_y += 8
+
+    frame, scale = make_screen_frame(
+        source_image,
+        frame_width,
+        frame_height,
+        max_scale=float(config["max_scale"]) if config.get("max_scale") is not None else None,
+    )
+    frame_bounds = (frame_x, frame_y, frame_x + frame.width, frame_y + frame.height)
+    safe_right = width - safe_margin
+    safe_bottom = height - safe_margin
+    if (
+        frame_x < safe_margin
+        or frame_y < safe_margin
+        or frame_bounds[2] > safe_right
+        or frame_bounds[3] > safe_bottom
+    ):
+        raise ValueError(f"Ключевой визуальный элемент обложки выходит за поля: {frame_bounds}.")
+    for x, y, text_width_px, text_height_px in bounds:
+        if (
+            x < safe_margin
+            or y < safe_margin
+            or x + text_width_px > safe_right
+            or y + text_height_px > safe_bottom
+        ):
+            raise ValueError(
+                f"Текст обложки выходит за безопасное поле: {(x, y, text_width_px, text_height_px)}."
+            )
+        if (
+            x < frame_bounds[2]
+            and x + text_width_px > frame_bounds[0]
+            and y < frame_bounds[3]
+            and y + text_height_px > frame_bounds[1]
+        ):
+            raise ValueError("Текст cover_5x4 пересекается с ключевым визуальным элементом.")
+
+    canvas.paste(frame, (frame_x, frame_y), frame)
+    return canvas, {
+        "title_bounds": title_bounds,
+        "text_bounds": bounds,
+        "frame_bounds": frame_bounds,
+        "frame_size": frame.size,
+        "scale": scale,
+        "title_size": title_size,
+        "subtitle_size": subtitle_size,
+    }
 
 
 def draw_topress_gallery(

@@ -24,6 +24,23 @@
     "frame_height": 384,
     "position": "right_bottom"
   },
+  "cover_5x4": {
+    "source_role": "cover",
+    "output_dir": "output/bs/mockups",
+    "filename_png": "cover_bs_1000x800.png",
+    "filename_jpg": "cover_bs_1000x800.jpg",
+    "canvas_width": 1000,
+    "canvas_height": 800,
+    "safe_margin": 60,
+    "text_x": 60,
+    "text_y": 60,
+    "text_width": 880,
+    "frame_x": 60,
+    "frame_y": 360,
+    "frame_width": 880,
+    "frame_height": 380,
+    "max_scale": 1.05
+  },
   "images": {
     "cover": {
       "file": "BS/Обложка (график прогнозов).png",

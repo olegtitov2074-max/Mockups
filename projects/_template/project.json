@@ -8,6 +8,7 @@
     "preview_prefix": "Префикс имён PNG кропов, например preview_ для BS.",
     "copy": "Текст обложки; поля зависят от профиля. oceanai/topress: label, title, subtitle, bullets. bs: label, title, subtitle, features.",
     "cover": "Источник cover из images и ограничения размера графика.",
+    "cover_5x4": "Роль обложки 1000x800: source_role, пути PNG/JPG, безопасное поле, геометрия текста и рамки, max_scale.",
     "images": "Объекты исходников: file, crop [left, top, right, bottom], masks и clean_spellcheck.",
     "masks": "Каждая маска: box, stage (source или crop), fill (цвет или neighbor).",
     "slides": "Слайды в порядке сборки: role, source_role, caption, max_scale.",
@@ -36,6 +37,23 @@
     "frame_width": 332,
     "frame_height": 384,
     "position": "right_center"
+  },
+  "cover_5x4": {
+    "source_role": "cover",
+    "output_dir": "output/myproject",
+    "filename_png": "cover_myproject_1000x800.png",
+    "filename_jpg": "cover_myproject_1000x800.jpg",
+    "canvas_width": 1000,
+    "canvas_height": 800,
+    "safe_margin": 60,
+    "text_x": 60,
+    "text_y": 70,
+    "text_width": 360,
+    "frame_x": 480,
+    "frame_y": 90,
+    "frame_width": 460,
+    "frame_height": 620,
+    "max_scale": 1.2
   },
   "images": {
     "cover": {
